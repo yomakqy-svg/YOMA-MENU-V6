@@ -1,466 +1,796 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YOMA MENU V6</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>YOMA MENU V7</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
 }
 
-body {
-    background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
+body{
+ background:radial-gradient(circle at top,#490000,#130000 50%,#030303);
+ color:white;
+ min-height:100vh;
+ padding:20px 15px 40px;
 }
 
-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: #111;
-    border-bottom: 3px solid red;
-    padding: 22px 16px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+#login{
+ position:fixed;
+ inset:0;
+ z-index:999;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:radial-gradient(circle,#510000,#050000);
 }
 
-header h1 {
-    color: #ff2020;
-    font-size: 27px;
+.loginbox{
+ width:100%;
+ max-width:380px;
+ padding:35px 23px;
+ border-radius:25px;
+ background:#170909;
+ border:1px solid #ff3030;
+ box-shadow:0 0 35px #ff000066;
+ text-align:center;
 }
 
-.version {
-    background: red;
-    padding: 12px 16px;
-    border-radius: 12px;
+.loginlogo{
+ font-size:32px;
+ font-weight:950;
+ color:#ff3030;
+ text-shadow:0 0 18px red;
 }
 
-.container {
-    max-width: 850px;
-    margin: auto;
-    padding: 15px;
+.subtitle{
+ color:#aaa;
+ font-size:12px;
+ letter-spacing:4px;
+ margin:12px 0 30px;
 }
 
-.card {
-    background: #111;
-    border: 2px solid #292929;
-    border-radius: 24px;
-    margin: 22px 0;
-    overflow: hidden;
+.loginbox input{
+ width:100%;
+ padding:16px;
+ margin-bottom:15px;
+ border-radius:12px;
+ border:1px solid #ff3030;
+ background:#080808;
+ color:white;
+ outline:none;
+ font-size:16px;
 }
 
-.card-title {
-    padding: 25px;
-    color: #ff3030;
-    font-size: 23px;
-    font-weight: bold;
-    border-bottom: 2px solid #292929;
+.loginbox button{
+ width:100%;
+ padding:17px;
+ border:0;
+ border-radius:12px;
+ background:linear-gradient(100deg,#ff1515,#9900ff);
+ color:white;
+ font-weight:900;
+ font-size:16px;
 }
 
-.item {
-    padding: 23px;
-    border-bottom: 1px solid #292929;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+#error{
+ color:#ff5555;
+ margin-top:15px;
 }
 
-.item h3 {
-    font-size: 19px;
-    margin-bottom: 8px;
+.header{
+ text-align:center;
+ padding:25px 0 30px;
 }
 
-.item p {
-    color: #888;
-    font-size: 14px;
+.logo{
+ font-size:34px;
+ font-weight:950;
+ letter-spacing:3px;
+ color:#ff3030;
+ text-shadow:0 0 20px red;
 }
 
-.switch {
-    position: relative;
-    width: 65px;
-    height: 35px;
-    appearance: none;
-    background: #444;
-    border-radius: 30px;
-    cursor: pointer;
-    transition: .3s;
+.header p{
+ color:#aaa;
+ font-size:11px;
+ letter-spacing:4px;
+ margin-top:10px;
 }
 
-.switch::before {
-    content: "";
-    position: absolute;
-    width: 25px;
-    height: 25px;
-    background: white;
-    border-radius: 50%;
-    top: 5px;
-    left: 5px;
-    transition: .3s;
+.tabs{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin-bottom:20px;
 }
 
-.switch:checked {
-    background: red;
+.tab{
+ padding:15px 5px;
+ border:1px solid #662222;
+ border-radius:13px;
+ background:#211010;
+ color:white;
+ font-weight:900;
 }
 
-.switch:checked::before {
-    transform: translateX(30px);
+.tab.active{
+ background:#e90000;
+ box-shadow:0 0 15px #ff000066;
 }
 
-.range-box {
-    padding: 24px;
-    border-bottom: 1px solid #292929;
+.panel{
+ display:none;
+ padding:20px;
+ margin-bottom:20px;
+ border-radius:22px;
+ background:rgba(22,7,7,.96);
+ border:1px solid #702727;
+ box-shadow:0 0 20px #ff000022;
 }
 
-.range-box input {
-    width: 100%;
-    accent-color: red;
-    margin-top: 20px;
+.panel.active{
+ display:block;
+ animation:fade .3s;
 }
 
-.range-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 19px;
-    font-weight: bold;
+@keyframes fade{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
-select {
-    background: #222;
-    color: white;
-    padding: 14px;
-    border: 2px solid #444;
-    border-radius: 13px;
-    font-size: 16px;
+.title{
+ color:#ff3838;
+ font-size:22px;
+ font-weight:950;
+ margin:12px 0 25px;
 }
 
-.game-btn {
-    display: block;
-    width: 92%;
-    margin: 22px auto;
-    padding: 24px 10px;
-    background: #ff1616;
-    border: 2px solid #d00000;
-    border-radius: 19px;
-    color: white;
-    font-size: 21px;
-    font-weight: bold;
-    cursor: pointer;
+.row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ padding:19px 0;
+ border-bottom:1px solid #ffffff20;
 }
 
-.game-btn:active {
-    transform: scale(.97);
+.label{
+ font-size:15px;
+ font-weight:bold;
 }
 
-.reset-btn {
-    width: 100%;
-    padding: 22px;
-    background: #222;
-    border: 2px solid #444;
-    border-radius: 17px;
-    color: white;
-    font-size: 19px;
-    cursor: pointer;
+.toggle{
+ min-width:80px;
+ padding:12px;
+ border:0;
+ border-radius:11px;
+ background:#bd0000;
+ color:white;
+ font-weight:900;
 }
 
-footer {
-    text-align: center;
-    color: #777;
-    padding: 35px 10px;
+.toggle.on{
+ background:#00b957;
+ box-shadow:0 0 15px #00ff5577;
 }
 
-.toast {
-    position: fixed;
-    bottom: 35px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: red;
-    padding: 17px 22px;
-    border-radius: 15px;
-    display: none;
-    z-index: 100;
-    white-space: nowrap;
+.toggle:disabled{
+ opacity:.35;
 }
 
-@media(max-width: 500px) {
-    header h1 {
-        font-size: 23px;
-    }
+.sliderTitle{
+ display:flex;
+ justify-content:space-between;
+ margin:27px 0 15px;
+ font-size:15px;
+}
 
-    .version {
-        font-size: 13px;
-    }
+.sliderTitle b{
+ color:#ff4545;
+}
+
+input[type=range]{
+ width:100%;
+ accent-color:#ff3030;
+ margin-bottom:20px;
+}
+
+.info{
+ padding:18px;
+ margin-top:22px;
+ border-radius:15px;
+ background:#290d0d;
+ border:1px solid #ff303044;
+ color:#bbb;
+ line-height:2;
+}
+
+.info strong{
+ color:#ff4545;
+}
+
+.done{
+ color:#00ff80;
+ font-weight:900;
+ text-align:right;
+ margin-top:20px;
+ min-height:18px;
+}
+
+/* GAME LAUNCHER */
+
+.game-card{
+ padding:17px;
+ margin-bottom:22px;
+ background:linear-gradient(145deg,#220b0b,#100707);
+ border:1px solid #702626;
+ border-radius:23px;
+ text-align:center;
+ overflow:hidden;
+}
+
+.game-image{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+ object-position:center;
+ display:block;
+ border-radius:17px;
+ margin-bottom:20px;
+ border:1px solid #ff3939;
+ box-shadow:0 0 20px #ff000044;
+}
+
+.game-image.max{
+ border-color:#c34cff;
+ filter:hue-rotate(35deg) saturate(1.5);
+}
+
+.game-name{
+ font-size:21px;
+ font-weight:950;
+ margin:15px 0 20px;
+}
+
+.game-btn{
+ width:100%;
+ padding:19px 10px;
+ border:1px solid #ff5555;
+ border-radius:15px;
+ background:linear-gradient(100deg,#ff1717,#a00000);
+ color:white;
+ font-size:16px;
+ font-weight:950;
+}
+
+.game-btn.max{
+ background:linear-gradient(100deg,#a000ff,#390078);
+ border-color:#d45bff;
+}
+
+.game-btn:active{
+ transform:scale(.97);
+}
+
+.game-status{
+ color:#aaa;
+ font-size:13px;
+ margin-top:18px;
+}
+
+.save{
+ width:100%;
+ padding:19px;
+ margin-top:5px;
+ border:1px solid #ff6666;
+ border-radius:15px;
+ background:linear-gradient(100deg,#ff1515,#900000);
+ color:white;
+ font-size:17px;
+ font-weight:950;
+}
+
+#saveDone{
+ display:none;
+ color:#00ff80;
+ text-align:center;
+ margin-top:17px;
+ font-weight:900;
+}
+
+.footer{
+ text-align:center;
+ color:#777;
+ font-size:12px;
+ letter-spacing:3px;
+ line-height:2;
+ margin-top:30px;
+}
+
+@media(max-width:480px){
+ body{padding:15px 12px 35px}
+ .logo{font-size:29px}
+ .panel{padding:17px}
+ .game-image{height:175px}
+ .label{font-size:14px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <h1>YOMA MENU V6</h1>
-    <div class="version">VERSION 6.0</div>
-</header>
+<!-- LOGIN -->
 
-<div class="container">
+<div id="login">
+ <div class="loginbox">
 
-    <!-- AIM SETTINGS -->
+  <div class="loginlogo">YOMA MENU V7</div>
+  <div class="subtitle">PREMIUM LOGIN SYSTEM</div>
 
-    <div class="card">
+  <input id="username"
+   type="text"
+   placeholder="Username">
 
-        <div class="card-title">
-            🎯 AIM SETTINGS
-        </div>
+  <input id="password"
+   type="password"
+   placeholder="Password">
 
-        <div class="item">
-            <div>
-                <h3>AIM LOCK</h3>
-                <p>Toggle AIM LOCK interface</p>
-            </div>
-            <input type="checkbox" class="switch" id="aimLock">
-        </div>
+  <button onclick="login()">LOGIN NOW</button>
 
-        <div class="item">
-            <div>
-                <h3>AIM BOT 🤖</h3>
-                <p>Toggle AIM BOT interface</p>
-            </div>
-            <input type="checkbox" class="switch" id="aimBot">
-        </div>
+  <div id="error"></div>
 
-        <div class="item">
-            <div>
-                <h3>AIM HEAD</h3>
-                <p>Enable AIM HEAD control</p>
-            </div>
-            <input type="checkbox" class="switch" id="aimHead">
-        </div>
+ </div>
+</div>
 
-        <div class="range-box">
+<!-- HEADER -->
 
-            <div class="range-label">
-                <span>AIM HEAD</span>
-                <span id="aimValue">100%</span>
-            </div>
+<div class="header">
+ <div class="logo">YOMA MENU V7</div>
+ <p>IOS PREMIUM GAMING PANEL</p>
+</div>
 
-            <input
-                type="range"
-                id="aimRange"
-                min="0"
-                max="100"
-                value="100"
-                disabled
-            >
+<!-- TABS -->
 
-        </div>
+<div class="tabs">
 
-    </div>
+ <button class="tab active"
+ onclick="showTab('aim',this)">
+ 🎯 AIM
+ </button>
 
-    <!-- SPEED SETTINGS -->
+ <button class="tab"
+ onclick="showTab('phone',this)">
+ 📱 PHONE
+ </button>
 
-    <div class="card">
-
-        <div class="card-title">
-            ⚡ SPEED SETTINGS
-        </div>
-
-        <div class="item">
-            <div>
-                <h3>SPEED MODE</h3>
-                <p>Toggle speed interface</p>
-            </div>
-            <input type="checkbox" class="switch" id="speedMode">
-        </div>
-
-        <div class="item">
-            <div>
-                <h3>SPEED FPS</h3>
-                <p>Select preferred FPS display</p>
-            </div>
-
-            <select id="fpsSelect">
-                <option>60 FPS</option>
-                <option>90 FPS</option>
-                <option selected>120 FPS</option>
-                <option>144 FPS</option>
-                <option>165 FPS</option>
-                <option>240 FPS</option>
-            </select>
-        </div>
-
-    </div>
-
-    <!-- GAME CENTER -->
-
-    <div class="card">
-
-        <div class="card-title">
-            🎮 GAME CENTER
-        </div>
-
-        <button class="game-btn" onclick="openGame('Free Fire')">
-            🎮 OPEN FREE FIRE
-        </button>
-
-        <button class="game-btn" onclick="openGame('Free Fire MAX')">
-            🔥 OPEN FREE FIRE MAX
-        </button>
-
-    </div>
-
-    <button class="reset-btn" onclick="resetSettings()">
-        ↻ RESET ALL SETTINGS
-    </button>
+ <button class="tab"
+ onclick="showTab('speed',this)">
+ ⚡ SPEED
+ </button>
 
 </div>
 
-<div class="toast" id="toast"></div>
+<!-- AIM -->
 
-<footer>
-    YOMA MENU V6 © 2026
-    <br><br>
-    PREMIUM GAMING INTERFACE
-</footer>
+<div class="panel active" id="aim">
+
+ <div class="title">🎯 AIM SETTINGS</div>
+
+ <div class="row">
+  <span class="label">🤖 AIM BOT</span>
+  <button class="toggle" id="aimBot"
+  onclick="toggle('aimBot')">OFF</button>
+ </div>
+
+ <div class="row">
+  <span class="label">🎯 AIM LOCK</span>
+  <button class="toggle" id="aimLock"
+  onclick="toggle('aimLock')">OFF</button>
+ </div>
+
+ <div class="row">
+  <span class="label">🔥 AIM HEAD</span>
+  <button class="toggle" id="aimHead"
+  onclick="toggle('aimHead')">OFF</button>
+ </div>
+
+ <div class="sliderTitle">
+  <span>AIM HEAD POWER</span>
+  <b id="aimPowerText">85%</b>
+ </div>
+
+ <input type="range"
+ id="aimPower"
+ min="1" max="100"
+ value="85"
+ oninput="slider('aimPower')">
+
+ <div class="done" id="aimDone"></div>
+
+</div>
+
+<!-- PHONE -->
+
+<div class="panel" id="phone">
+
+ <div class="title">📱 PHONE SETTINGS</div>
+
+ <div class="sliderTitle">
+  <span>TOUCH SENSITIVITY</span>
+  <b id="touchText">75%</b>
+ </div>
+
+ <input type="range"
+ id="touch"
+ min="1" max="100"
+ value="75"
+ oninput="slider('touch')">
+
+ <div class="sliderTitle">
+  <span>DISPLAY LEVEL</span>
+  <b id="displayText">80%</b>
+ </div>
+
+ <input type="range"
+ id="display"
+ min="1" max="100"
+ value="80"
+ oninput="slider('display')">
+
+ <div class="info">
+  <strong>📱 PHONE PANEL</strong><br>
+  Touch: <span id="touchInfo">75%</span><br>
+  Display: <span id="displayInfo">80%</span><br>
+  Dashboard: READY
+ </div>
+
+</div>
+
+<!-- SPEED -->
+
+<div class="panel" id="speed">
+
+ <div class="title">⚡ SPEED SETTINGS</div>
+
+ <div class="row">
+  <span class="label">⚡ SPEED MODE</span>
+  <button class="toggle" id="speedMode"
+  onclick="toggle('speedMode')">OFF</button>
+ </div>
+
+ <div class="row">
+  <span class="label">🚀 SPEED FPS 120</span>
+  <button class="toggle" id="fps"
+  onclick="toggle('fps')" disabled>OFF</button>
+ </div>
+
+ <div class="row">
+  <span class="label">🔥 SPEED BOOST</span>
+  <button class="toggle" id="speedBoost"
+  onclick="toggle('speedBoost')">OFF</button>
+ </div>
+
+ <div class="done" id="speedDone"></div>
+
+ <div class="info">
+  <strong>⚡ SPEED ENGINE</strong><br>
+  SPEED DASHBOARD READY<br>
+  SETTINGS PANEL ACTIVE
+ </div>
+
+</div>
+
+<!-- GAME LAUNCHER -->
+
+<div class="panel active" id="games">
+
+ <div class="title">🎮 GAME LAUNCHER</div>
+
+ <!-- FREE FIRE -->
+
+ <div class="game-card">
+
+  <img
+   class="game-image"
+   src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202210/c23d656a45bc5c75cd77d53065605fe0.jpg"
+   alt="Free Fire Characters">
+
+  <div class="game-name">FREE FIRE</div>
+
+  <button class="game-btn"
+   onclick="openGame('ff')">
+   🔥 OPEN FREE FIRE
+  </button>
+
+  <div class="game-status" id="ffStatus">
+   GAME LAUNCHER READY
+  </div>
+
+ </div>
+
+ <!-- FREE FIRE MAX -->
+
+ <div class="game-card">
+
+  <img
+   class="game-image max"
+   src="https://cdn.wildflamestudio.com/common/web_event/official2.ff.garena.all/202210/c23d656a45bc5c75cd77d53065605fe0.jpg"
+   alt="Free Fire MAX Characters">
+
+  <div class="game-name">FREE FIRE MAX</div>
+
+  <button class="game-btn max"
+   onclick="openGame('ffmax')">
+   💜 OPEN FREE FIRE MAX
+  </button>
+
+  <div class="game-status" id="maxStatus">
+   GAME LAUNCHER READY
+  </div>
+
+ </div>
+
+ <div class="info">
+  <strong>🎮 GAME LAUNCHER READY</strong><br>
+  Select your game to continue.
+ </div>
+
+</div>
+
+<!-- SAVE -->
+
+<button class="save" onclick="saveSettings()">
+ 💾 SAVE SETTINGS
+</button>
+
+<div id="saveDone">
+ DONE SAVE SETTINGS ✅
+</div>
+
+<div class="footer">
+ YOMA MENU V7 © 2026<br>
+ PREMIUM VERSION
+</div>
 
 <script>
 
-const ids = [
-    "aimLock",
-    "aimBot",
-    "aimHead",
-    "speedMode"
-];
+/* LOGIN */
 
-const aimHead = document.getElementById("aimHead");
-const aimRange = document.getElementById("aimRange");
-const aimValue = document.getElementById("aimValue");
-const fpsSelect = document.getElementById("fpsSelect");
+function login(){
 
-function notify(message) {
-    const toast = document.getElementById("toast");
+ const user=document.getElementById("username").value.trim();
+ const pass=document.getElementById("password").value;
 
-    toast.textContent = message;
-    toast.style.display = "block";
+ if(user==="Yoma" && pass==="168"){
 
-    setTimeout(() => {
-        toast.style.display = "none";
-    }, 2200);
+  document.getElementById("login").style.display="none";
+
+ }else{
+
+  document.getElementById("error").innerText=
+  "❌ WRONG USERNAME OR PASSWORD";
+
+ }
+
 }
 
-function saveSettings() {
-
-    const settings = {};
-
-    ids.forEach(id => {
-        settings[id] =
-            document.getElementById(id).checked;
-    });
-
-    settings.aimValue = aimRange.value;
-    settings.fps = fpsSelect.value;
-
-    localStorage.setItem(
-        "YOMA_MENU_V6",
-        JSON.stringify(settings)
-    );
-}
-
-function loadSettings() {
-
-    const saved = localStorage.getItem("YOMA_MENU_V6");
-
-    if (!saved) return;
-
-    const settings = JSON.parse(saved);
-
-    ids.forEach(id => {
-        document.getElementById(id).checked =
-            settings[id] || false;
-    });
-
-    aimRange.value = settings.aimValue ?? 100;
-    aimValue.textContent = aimRange.value + "%";
-
-    fpsSelect.value = settings.fps || "120 FPS";
-
-    aimRange.disabled = !aimHead.checked;
-}
-
-ids.forEach(id => {
-
-    document.getElementById(id).addEventListener(
-        "change",
-        () => {
-
-            if (id === "aimHead") {
-                aimRange.disabled = !aimHead.checked;
-            }
-
-            saveSettings();
-            notify(id.toUpperCase() + " UPDATED");
-        }
-    );
-
+document.getElementById("password")
+.addEventListener("keydown",e=>{
+ if(e.key==="Enter")login();
 });
 
-aimRange.addEventListener("input", () => {
+/* STATE */
 
-    aimValue.textContent = aimRange.value + "%";
-    saveSettings();
+let state={
+ aimBot:false,
+ aimLock:false,
+ aimHead:false,
+ aimPower:85,
+ touch:75,
+ display:80,
+ speedMode:false,
+ fps:false,
+ speedBoost:false
+};
 
-});
+/* LOAD SETTINGS */
 
-fpsSelect.addEventListener("change", () => {
+try{
 
-    saveSettings();
-    notify("FPS: " + fpsSelect.value);
+ const saved=localStorage.getItem("YOMA_V7");
 
-});
+ if(saved){
+  state={...state,...JSON.parse(saved)};
+ }
 
-function resetSettings() {
+}catch(e){}
 
-    ids.forEach(id => {
-        document.getElementById(id).checked = false;
-    });
+/* TABS */
 
-    aimRange.value = 100;
-    aimRange.disabled = true;
+function showTab(id,button){
 
-    aimValue.textContent = "100%";
+ document.querySelectorAll(".panel").forEach(p=>{
+  p.classList.remove("active");
+ });
 
-    fpsSelect.value = "120 FPS";
+ document.querySelectorAll(".tab").forEach(t=>{
+  t.classList.remove("active");
+ });
 
-    saveSettings();
-
-    notify("ALL SETTINGS RESET!");
-
-}
-
-function openGame(game) {
-
-    let appURL = "";
-
-    if (game === "Free Fire") {
-        appURL = "freefire://";
-    }
-
-    else if (game === "Free Fire MAX") {
-        appURL = "freefiremax://";
-    }
-
-    notify("Opening " + game + "...");
-
-    window.location.href = appURL;
+ document.getElementById(id).classList.add("active");
+ button.classList.add("active");
 
 }
 
-loadSettings();
+/* TOGGLE */
+
+function toggle(id){
+
+ if(id==="fps" && !state.speedMode)return;
+
+ state[id]=!state[id];
+
+ if(id==="speedMode" && !state.speedMode){
+  state.fps=false;
+ }
+
+ update();
+ hideSave();
+
+}
+
+/* UPDATE */
+
+function update(){
+
+ const ids=[
+  "aimBot","aimLock","aimHead",
+  "speedMode","fps","speedBoost"
+ ];
+
+ ids.forEach(id=>{
+
+  const btn=document.getElementById(id);
+
+  btn.innerText=state[id]?"ON":"OFF";
+  btn.classList.toggle("on",state[id]);
+
+ });
+
+ document.getElementById("aimPower").disabled=
+ !state.aimHead;
+
+ document.getElementById("fps").disabled=
+ !state.speedMode;
+
+ document.getElementById("aimDone").innerText=
+ (state.aimBot||state.aimLock||state.aimHead)
+ ?"DONE ✅":"";
+
+ document.getElementById("speedDone").innerText=
+ (state.speedMode||state.fps||state.speedBoost)
+ ?"DONE ✅":"";
+
+}
+
+/* SLIDERS */
+
+function slider(id){
+
+ state[id]=Number(document.getElementById(id).value);
+
+ const value=state[id]+"%";
+
+ if(id==="aimPower"){
+  document.getElementById("aimPowerText").innerText=value;
+ }
+
+ if(id==="touch"){
+  document.getElementById("touchText").innerText=value;
+  document.getElementById("touchInfo").innerText=value;
+ }
+
+ if(id==="display"){
+  document.getElementById("displayText").innerText=value;
+  document.getElementById("displayInfo").innerText=value;
+ }
+
+ hideSave();
+
+}
+
+/* SAVE */
+
+function hideSave(){
+
+ document.getElementById("saveDone").style.display="none";
+
+}
+
+function saveSettings(){
+
+ localStorage.setItem("YOMA_V7",JSON.stringify(state));
+
+ const msg=document.getElementById("saveDone");
+
+ msg.style.display="block";
+ msg.innerText="DONE SAVE SETTINGS ✅";
+
+}
+
+/* GAME LAUNCHER */
+
+function openGame(game){
+
+ let url;
+ let status;
+
+ if(game==="ff"){
+
+  url="freefire://";
+  status=document.getElementById("ffStatus");
+
+ }else{
+
+  url="freefiremax://";
+  status=document.getElementById("maxStatus");
+
+ }
+
+ status.innerText="OPENING GAME...";
+
+ window.location.href=url;
+
+ setTimeout(()=>{
+
+  status.innerText=
+  "If game does not open, check installation or app link.";
+
+ },2500);
+
+}
+
+/* INITIALIZE */
+
+function loadState(){
+
+ ["aimPower","touch","display"].forEach(id=>{
+
+  document.getElementById(id).value=state[id];
+
+ });
+
+ document.getElementById("aimPowerText").innerText=
+ state.aimPower+"%";
+
+ document.getElementById("touchText").innerText=
+ state.touch+"%";
+
+ document.getElementById("displayText").innerText=
+ state.display+"%";
+
+ document.getElementById("touchInfo").innerText=
+ state.touch+"%";
+
+ document.getElementById("displayInfo").innerText=
+ state.display+"%";
+
+ update();
+
+}
+
+loadState();
 
 </script>
 
 </body>
 </html>
+```
