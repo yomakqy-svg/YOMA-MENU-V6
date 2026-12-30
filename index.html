@@ -495,7 +495,27 @@ function resetSettings() {
   notify("ALL SETTINGS RESET!");
 }
 
+
 function openGame(game) {
+  let appLink = "";
+
+  if (game === "Free Fire") {
+    appLink = "freefire://";
+  } else if (game === "Free Fire MAX") {
+    appLink = "freefiremax://";
+  } else {
+    return;
+  }
+
+  notify("Opening " + game + "...");
+
+  window.location.href = appLink;
+
+  setTimeout(() => {
+    notify("If the game did not open, check installation.");
+  }, 2000);
+}
+(game) {
   notify(game + " launch requested");
 
   // A normal website cannot guarantee that
