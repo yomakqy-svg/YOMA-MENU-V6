@@ -1,270 +1,274 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YOMA SHOP | Premium Gaming Store</title>
+<meta name="theme-color" content="#090909">
+<title>YOMA MENU V6</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,sans-serif;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
-body{
-    background:#080808;
-    color:white;
+body {
+  background: #080808;
+  color: white;
+  min-height: 100vh;
 }
 
-header{
-    height:70px;
-    background:#111;
-    border-bottom:1px solid #e60000;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 7%;
-    position:sticky;
-    top:0;
-    z-index:10;
+header {
+  height: 65px;
+  background: #111;
+  border-bottom: 2px solid #ed1010;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-.logo{
-    color:#ff1616;
-    font-size:25px;
-    font-weight:bold;
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  color: #ff1717;
+  letter-spacing: 1px;
 }
 
-nav a{
-    color:white;
-    text-decoration:none;
-    margin-left:20px;
-    font-size:14px;
+.version {
+  font-size: 11px;
+  background: #e60000;
+  padding: 6px 10px;
+  border-radius: 5px;
 }
 
-nav a:hover{
-    color:red;
+.container {
+  width: 92%;
+  max-width: 650px;
+  margin: 25px auto;
 }
 
-.hero{
-    min-height:350px;
-    background:linear-gradient(120deg,#260000,#080808,#390000);
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    padding:30px;
+.hero {
+  background: linear-gradient(135deg,#250000,#111,#080808);
+  border: 1px solid #a90000;
+  border-radius: 15px;
+  padding: 25px 15px;
+  text-align: center;
+  margin-bottom: 20px;
 }
 
-.hero h1{
-    font-size:48px;
-    color:#ff2020;
-    text-shadow:0 0 20px red;
+.hero h1 {
+  color: #ff2525;
+  font-size: 30px;
+  font-weight: 900;
 }
 
-.hero p{
-    margin:15px;
-    color:#bbb;
+.hero p {
+  color: #aaa;
+  margin-top: 8px;
+  font-size: 12px;
 }
 
-.btn{
-    background:#e60000;
-    border:none;
-    padding:12px 25px;
-    color:white;
-    border-radius:7px;
-    cursor:pointer;
-    font-weight:bold;
-    transition:.3s;
+.status {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 7px 15px;
+  background: #171717;
+  border: 1px solid #333;
+  border-radius: 20px;
+  font-size: 12px;
 }
 
-.btn:hover{
-    background:white;
-    color:red;
-    transform:scale(1.05);
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #00e676;
+  border-radius: 50%;
+  margin-right: 6px;
 }
 
-.container{
-    max-width:1100px;
-    margin:auto;
-    padding:35px 20px;
+.section {
+  background: #111;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  overflow: hidden;
 }
 
-.title{
-    font-size:27px;
-    border-left:4px solid red;
-    padding-left:12px;
-    margin-bottom:25px;
+.section-title {
+  padding: 15px;
+  border-bottom: 1px solid #292929;
+  color: #ff2929;
+  font-weight: bold;
+  font-size: 15px;
 }
 
-.search{
-    width:100%;
-    padding:14px;
-    background:#171717;
-    border:1px solid #333;
-    border-radius:8px;
-    color:white;
-    margin-bottom:25px;
-    outline:none;
+.item {
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #202020;
+  gap: 10px;
 }
 
-.products{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:20px;
+.item:last-child {
+  border-bottom: none;
 }
 
-.card{
-    background:#151515;
-    border:1px solid #292929;
-    border-radius:12px;
-    overflow:hidden;
-    transition:.3s;
+.item-info strong {
+  display: block;
+  font-size: 14px;
 }
 
-.card:hover{
-    border-color:red;
-    transform:translateY(-5px);
+.item-info small {
+  color: #777;
+  font-size: 11px;
+  display: block;
+  margin-top: 5px;
 }
 
-.card-img{
-    height:145px;
-    background:linear-gradient(135deg,#350000,#111);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:45px;
+.switch {
+  position: relative;
+  width: 48px;
+  height: 25px;
+  flex-shrink: 0;
 }
 
-.card-body{
-    padding:18px;
+.switch input {
+  display: none;
 }
 
-.card h3{
-    margin-bottom:10px;
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #383838;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: .3s;
 }
 
-.price{
-    color:#ff2525;
-    font-size:22px;
-    font-weight:bold;
-    margin:12px 0;
+.slider:before {
+  content: "";
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: .3s;
 }
 
-.card select{
-    width:100%;
-    padding:10px;
-    background:#222;
-    color:white;
-    border:1px solid #444;
-    border-radius:5px;
-    margin-bottom:12px;
+.switch input:checked + .slider {
+  background: #e60000;
 }
 
-.card button{
-    width:100%;
+.switch input:checked + .slider:before {
+  transform: translateX(23px);
 }
 
-.section{
-    display:none;
+.range-box {
+  padding: 16px;
 }
 
-.section.active{
-    display:block;
+.range-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 15px;
 }
 
-.panel{
-    background:#151515;
-    padding:22px;
-    border-radius:10px;
-    margin-bottom:20px;
-    border:1px solid #333;
+.range-head span {
+  color: #ff3030;
+  font-weight: bold;
 }
 
-input,select{
-    padding:12px;
-    background:#222;
-    border:1px solid #444;
-    color:white;
-    border-radius:6px;
-    width:100%;
-    margin:7px 0 15px;
+input[type=range] {
+  width: 100%;
+  accent-color: #ff1717;
+  cursor: pointer;
 }
 
-.stats{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-    gap:15px;
+select {
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  padding: 10px;
+  border-radius: 7px;
+  outline: none;
 }
 
-.stat{
-    background:#1b1b1b;
-    padding:20px;
-    border-left:4px solid red;
-    border-radius:8px;
+.game-buttons {
+  padding: 15px;
+  display: grid;
+  gap: 12px;
 }
 
-.stat h2{
-    color:red;
-    margin-top:10px;
+.game-btn {
+  padding: 15px;
+  border: 1px solid #e60000;
+  background: linear-gradient(90deg,#a90000,#e60000);
+  color: white;
+  font-weight: bold;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: .2s;
 }
 
-table{
-    width:100%;
-    border-collapse:collapse;
-    margin-top:15px;
+.game-btn:hover {
+  transform: scale(1.02);
+  background: #ff2020;
 }
 
-td,th{
-    padding:12px;
-    border-bottom:1px solid #333;
-    text-align:left;
-    font-size:13px;
+.reset-btn {
+  width: 100%;
+  padding: 13px;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
-footer{
-    background:#111;
-    text-align:center;
-    padding:30px;
-    color:#888;
-    margin-top:50px;
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+  font-size: 11px;
 }
 
-footer span{
-    color:red;
+#toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #e60000;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  transition: .3s;
+  z-index: 99;
+  white-space: nowrap;
 }
 
-@media(max-width:650px){
-    header{
-        padding:0 15px;
-        height:auto;
-        min-height:65px;
-        flex-wrap:wrap;
-        gap:10px;
-        padding-top:12px;
-        padding-bottom:12px;
-    }
+#toast.show {
+  transform: translateX(-50%) translateY(0);
+}
 
-    nav{
-        width:100%;
-        display:flex;
-        justify-content:space-between;
-        overflow:auto;
-        padding:8px 0;
-    }
-
-    nav a{
-        margin:0;
-        font-size:12px;
-        white-space:nowrap;
-    }
-
-    .hero h1{
-        font-size:35px;
-    }
+@media(max-width:480px) {
+  .hero h1 {font-size:25px;}
+  .container {width:94%;}
+  header {padding:0 13px;}
 }
 </style>
 </head>
@@ -272,711 +276,234 @@ footer span{
 <body>
 
 <header>
-    <div class="logo">YOMA SHOP</div>
-
-    <nav>
-        <a href="#" onclick="showPage('home')">HOME</a>
-        <a href="#" onclick="showPage('shop')">SHOP</a>
-        <a href="#" onclick="showPage('orders')">ORDERS</a>
-        <a href="#" onclick="showPage('login')">LOGIN</a>
-        <a href="#" onclick="showPage('admin')">ADMIN</a>
-    </nav>
+  <div class="logo">YOMA MENU V6</div>
+  <div class="version">VERSION 6.0</div>
 </header>
 
-<!-- HOME -->
-
-<section id="home" class="section active">
-
-<div class="hero">
-    <h1>YOMA SHOP</h1>
-    <p>PREMIUM GAMING MODS STORE</p>
-    <p>WELCOME TO OUR OFFICIAL STORE</p>
-
-    <button class="btn" onclick="showPage('shop')">
-        EXPLORE MODS
-    </button>
-</div>
-
 <div class="container">
 
-    <h2 class="title">WHY CHOOSE US?</h2>
+  <div class="hero">
+    <h1>YOMA MENU V6</h1>
+    <p>PREMIUM GAMING INTERFACE</p>
+    <div class="status">
+      <span class="dot"></span>
+      MENU READY
+    </div>
+  </div>
 
-    <div class="stats">
-        <div class="stat">
-            <h3>⚡ FAST</h3>
-            <p>Fast Service</p>
-        </div>
+  <div class="section">
+    <div class="section-title">🎯 AIM SETTINGS</div>
 
-        <div class="stat">
-            <h3>🔐 SECURE</h3>
-            <p>Customer Support</p>
-        </div>
-
-        <div class="stat">
-            <h3>💎 PREMIUM</h3>
-            <p>Premium Products</p>
-        </div>
+    <div class="item">
+      <div class="item-info">
+        <strong>AIM LOCK</strong>
+        <small>Toggle AIM LOCK interface</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="aimLock">
+        <span class="slider"></span>
+      </label>
     </div>
 
-</div>
-</section>
+    <div class="item">
+      <div class="item-info">
+        <strong>AIM BOT 🤖</strong>
+        <small>Toggle AIM BOT interface</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="aimBot">
+        <span class="slider"></span>
+      </label>
+    </div>
 
-<!-- SHOP -->
+    <div class="item">
+      <div class="item-info">
+        <strong>AIM HEAD</strong>
+        <small>Enable head setting control</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="aimHead">
+        <span class="slider"></span>
+      </label>
+    </div>
 
-<section id="shop" class="section">
+    <div class="range-box">
+      <div class="range-head">
+        <strong>AIM HEAD POWER</strong>
+        <span id="aimValue">100%</span>
+      </div>
+      <input type="range" id="aimRange"
+        min="0" max="100" value="100" disabled>
+    </div>
+  </div>
 
-<div class="container">
+  <div class="section">
+    <div class="section-title">⚡ SPEED SETTINGS</div>
 
-    <h2 class="title">🎮 MODS PRODUCTS</h2>
+    <div class="item">
+      <div class="item-info">
+        <strong>SPEED MODE</strong>
+        <small>Toggle speed interface</small>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="speedMode">
+        <span class="slider"></span>
+      </label>
+    </div>
 
-    <input
-        class="search"
-        id="search"
-        placeholder="🔍 Search MODS..."
-        oninput="renderProducts()"
-    >
+    <div class="item">
+      <div class="item-info">
+        <strong>SPEED FPS</strong>
+        <small>Select preferred FPS display</small>
+      </div>
+      <select id="fpsSelect">
+        <option value="60">60 FPS</option>
+        <option value="90">90 FPS</option>
+        <option value="120" selected>120 FPS</option>
+        <option value="144">144 FPS</option>
+      </select>
+    </div>
+  </div>
 
-    <div class="products" id="productList"></div>
+  <div class="section">
+    <div class="section-title">🎮 GAME CENTER</div>
+    <div class="game-buttons">
+      <button class="game-btn" onclick="openGame('Free Fire')">
+        🎮 OPEN FREE FIRE
+      </button>
 
-</div>
-</section>
+      <button class="game-btn" onclick="openGame('Free Fire MAX')">
+        🔥 OPEN FREE FIRE MAX
+      </button>
+    </div>
+  </div>
 
-<!-- LOGIN -->
-
-<section id="login" class="section">
-
-<div class="container">
-
-<h2 class="title">👤 LOGIN / REGISTER</h2>
-
-<div class="panel">
-
-<h3>LOGIN</h3>
-
-<input id="loginUser" placeholder="Username">
-
-<input id="loginPass" type="password" placeholder="Password">
-
-<button class="btn" onclick="login()">LOGIN</button>
-
-<hr style="margin:25px 0;border-color:#333">
-
-<h3>REGISTER</h3>
-
-<input id="regUser" placeholder="Create Username">
-
-<input id="regPass" type="password" placeholder="Create Password">
-
-<button class="btn" onclick="register()">REGISTER</button>
-
-<p id="loginMessage" style="margin-top:15px;color:red"></p>
-
-</div>
-</div>
-</section>
-
-<!-- ORDERS -->
-
-<section id="orders" class="section">
-
-<div class="container">
-
-<h2 class="title">📦 MY ORDERS</h2>
-
-<div class="panel">
-    <div id="orderList">Please login to view your orders.</div>
-</div>
-
-</div>
-</section>
-
-<!-- ADMIN -->
-
-<section id="admin" class="section">
-
-<div class="container">
-
-<h2 class="title">🔐 ADMIN DASHBOARD</h2>
-
-<div class="panel" id="adminLogin">
-
-<h3>ADMIN LOGIN</h3>
-
-<input id="adminUser" placeholder="Username">
-
-<input id="adminPass" type="password" placeholder="Password">
-
-<button class="btn" onclick="adminLogin()">LOGIN</button>
-
-<p id="adminMessage"></p>
+  <button class="reset-btn" onclick="resetSettings()">
+    ↻ RESET ALL SETTINGS
+  </button>
 
 </div>
-
-<div id="dashboard" style="display:none">
-
-<div class="stats">
-
-<div class="stat">
-    <p>PRODUCTS</p>
-    <h2 id="totalProducts">0</h2>
-</div>
-
-<div class="stat">
-    <p>ORDERS</p>
-    <h2 id="totalOrders">0</h2>
-</div>
-
-<div class="stat">
-    <p>SALES</p>
-    <h2 id="totalSales">$0</h2>
-</div>
-
-</div>
-
-<br>
-
-<div class="panel">
-
-<h3>➕ ADD PRODUCT</h3>
-
-<input id="newName" placeholder="Product Name">
-
-<input id="newDesc" placeholder="Product Description">
-
-<input id="newPrice" type="number" placeholder="Price ($)">
-
-<button class="btn" onclick="addProduct()">ADD PRODUCT</button>
-
-</div>
-
-<div class="panel">
-
-<h3>📦 MANAGE PRODUCTS</h3>
-
-<div id="manageProducts"></div>
-
-</div>
-
-<div class="panel">
-
-<h3>🛒 CUSTOMER ORDERS</h3>
-
-<div id="manageOrders"></div>
-
-</div>
-
-<button class="btn" onclick="adminLogout()">LOGOUT ADMIN</button>
-
-</div>
-</div>
-</section>
 
 <footer>
-    <h2><span>YOMA</span> SHOP</h2>
-    <p>PREMIUM GAMING STORE</p>
-    <br>
-    <a href="https://t.me/YOMAXIOS"
-       style="color:red;text-decoration:none">
-       CONTACT TELEGRAM
-    </a>
-    <p style="margin-top:15px">© 2026 YOMA SHOP. All Rights Reserved.</p>
+  © 2026 YOMA MENU V6
+  <br><br>
+  PREMIUM GAMING INTERFACE
 </footer>
 
+<div id="toast"></div>
+
 <script>
-
-// ========================
-// DATA
-// ========================
-
-let products = JSON.parse(
-    localStorage.getItem("products")
-) || [
-    {
-        id:1,
-        name:"REZZX MODS",
-        desc:"Premium Gaming Product",
-        price:0.25
-    },
-    {
-        id:2,
-        name:"YOMA PREMIUM",
-        desc:"Premium Access",
-        price:0.50
-    },
-    {
-        id:3,
-        name:"VIP MODS",
-        desc:"VIP Gaming Product",
-        price:1.00
-    }
+const ids = [
+  "aimLock",
+  "aimBot",
+  "aimHead",
+  "speedMode"
 ];
 
-let orders = JSON.parse(
-    localStorage.getItem("orders")
-) || [];
+const aimRange = document.getElementById("aimRange");
+const aimValue = document.getElementById("aimValue");
+const fpsSelect = document.getElementById("fpsSelect");
 
-let users = JSON.parse(
-    localStorage.getItem("users")
-) || [];
+function notify(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
 
-let currentUser = localStorage.getItem("currentUser");
-
-let isAdmin = false;
-
-function save(){
-    localStorage.setItem("products",JSON.stringify(products));
-    localStorage.setItem("orders",JSON.stringify(orders));
-    localStorage.setItem("users",JSON.stringify(users));
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2000);
 }
 
-// ========================
-// NAVIGATION
-// ========================
+function saveSettings() {
+  const settings = {};
 
-function showPage(page){
+  ids.forEach(id => {
+    settings[id] = document.getElementById(id).checked;
+  });
 
-    document.querySelectorAll(".section")
-    .forEach(s=>s.classList.remove("active"));
+  settings.aimRange = aimRange.value;
+  settings.fps = fpsSelect.value;
 
-    document.getElementById(page)
-    .classList.add("active");
-
-    if(page==="shop") renderProducts();
-    if(page==="orders") renderOrders();
-
-    window.scrollTo(0,0);
+  localStorage.setItem(
+    "YOMA_MENU_V6",
+    JSON.stringify(settings)
+  );
 }
 
-// ========================
-// PRODUCTS
-// ========================
+ids.forEach(id => {
+  const el = document.getElementById(id);
 
-function renderProducts(){
+  el.addEventListener("change", () => {
+    if (id === "aimHead") {
+      aimRange.disabled = !el.checked;
+    }
 
-    let search = document.getElementById("search")
-    .value.toLowerCase();
+    notify(id.toUpperCase() +
+      (el.checked ? " ON" : " OFF"));
 
-    let list = document.getElementById("productList");
+    saveSettings();
+  });
+});
 
-    list.innerHTML="";
+aimRange.addEventListener("input", () => {
+  aimValue.textContent = aimRange.value + "%";
+  saveSettings();
+});
 
-    products
-    .filter(p=>p.name.toLowerCase().includes(search))
-    .forEach(p=>{
+fpsSelect.addEventListener("change", () => {
+  notify("FPS DISPLAY: " + fpsSelect.value);
+  saveSettings();
+});
 
-        list.innerHTML+=`
+function loadSettings() {
+  const saved = localStorage.getItem("YOMA_MENU_V6");
 
-        <div class="card">
+  if (!saved) return;
 
-            <div class="card-img">🎮</div>
+  try {
+    const settings = JSON.parse(saved);
 
-            <div class="card-body">
-
-                <h3>${escapeHTML(p.name)}</h3>
-
-                <p>${escapeHTML(p.desc)}</p>
-
-                <div class="price">$${Number(p.price).toFixed(2)}</div>
-
-                <select id="duration${p.id}">
-                    <option value="1H">1 Hour</option>
-                    <option value="3H">3 Hours</option>
-                    <option value="24H">24 Hours</option>
-                    <option value="7D">7 Days</option>
-                    <option value="30D">30 Days</option>
-                </select>
-
-                <button class="btn"
-                onclick="buyProduct(${p.id})">
-                    BUY NOW
-                </button>
-
-            </div>
-        </div>
-
-        `;
-
+    ids.forEach(id => {
+      document.getElementById(id).checked =
+        Boolean(settings[id]);
     });
 
+    aimRange.value = settings.aimRange ?? 100;
+    fpsSelect.value = settings.fps ?? "120";
+
+    aimRange.disabled =
+      !document.getElementById("aimHead").checked;
+
+    aimValue.textContent = aimRange.value + "%";
+
+  } catch (error) {
+    console.log("Settings could not be loaded");
+  }
 }
 
-// ========================
-// BUY PRODUCT
-// ========================
+function resetSettings() {
+  ids.forEach(id => {
+    document.getElementById(id).checked = false;
+  });
 
-function buyProduct(id){
+  aimRange.value = 100;
+  aimRange.disabled = true;
+  aimValue.textContent = "100%";
+  fpsSelect.value = "120";
 
-    if(!currentUser){
-        alert("Please login first!");
-        showPage("login");
-        return;
-    }
-
-    let product = products.find(p=>p.id===id);
-
-    if(!product)return;
-
-    let duration = document.getElementById(
-        "duration"+id
-    ).value;
-
-    let order = {
-
-        id:Date.now(),
-        user:currentUser,
-        product:product.name,
-        duration:duration,
-        price:Number(product.price),
-        status:"Pending"
-
-    };
-
-    orders.push(order);
-
-    save();
-
-    alert("Order created successfully!");
-
-    showPage("orders");
-
+  saveSettings();
+  notify("ALL SETTINGS RESET!");
 }
 
-// ========================
-// REGISTER
-// ========================
+function openGame(game) {
+  notify(game + " launch requested");
 
-function register(){
-
-    let user=document.getElementById("regUser").value.trim();
-
-    let pass=document.getElementById("regPass").value;
-
-    if(!user || !pass){
-        alert("Please fill all fields!");
-        return;
-    }
-
-    if(users.some(u=>u.username===user)){
-        alert("Username already exists!");
-        return;
-    }
-
-    users.push({
-        username:user,
-        password:pass
-    });
-
-    save();
-
-    alert("Register successful!");
-
+  // A normal website cannot guarantee that
+  // an installed mobile game will launch.
+  // This button is an interface demonstration.
 }
 
-// ========================
-// LOGIN
-// ========================
-
-function login(){
-
-    let user=document.getElementById("loginUser").value.trim();
-
-    let pass=document.getElementById("loginPass").value;
-
-    let found=users.find(
-        u=>u.username===user && u.password===pass
-    );
-
-    if(found){
-
-        currentUser=user;
-
-        localStorage.setItem("currentUser",user);
-
-        document.getElementById("loginMessage")
-        .innerText="Login Successful!";
-
-        alert("Welcome "+user);
-
-        showPage("shop");
-
-    }else{
-
-        document.getElementById("loginMessage")
-        .innerText="Invalid username or password!";
-
-    }
-
-}
-
-// ========================
-// ORDERS
-// ========================
-
-function renderOrders(){
-
-    let list=document.getElementById("orderList");
-
-    if(!currentUser){
-        list.innerHTML="Please login first.";
-        return;
-    }
-
-    let mine=orders.filter(o=>o.user===currentUser);
-
-    if(mine.length===0){
-        list.innerHTML="No orders yet.";
-        return;
-    }
-
-    list.innerHTML=mine.map(o=>`
-
-        <div class="panel">
-
-            <h3>${escapeHTML(o.product)}</h3>
-
-            <p>Duration: ${escapeHTML(o.duration)}</p>
-
-            <p>Price: $${o.price.toFixed(2)}</p>
-
-            <p>Status: ${escapeHTML(o.status)}</p>
-
-        </div>
-
-    `).join("");
-
-}
-
-// ========================
-// ADMIN
-// ========================
-
-function adminLogin(){
-
-    let user=document.getElementById("adminUser").value;
-
-    let pass=document.getElementById("adminPass").value;
-
-    if(user==="Yoma" && pass==="168"){
-
-        isAdmin=true;
-
-        document.getElementById("adminLogin")
-        .style.display="none";
-
-        document.getElementById("dashboard")
-        .style.display="block";
-
-        renderAdmin();
-
-    }else{
-
-        document.getElementById("adminMessage")
-        .innerText="Wrong Login!";
-
-    }
-
-}
-
-function adminLogout(){
-
-    isAdmin=false;
-
-    document.getElementById("dashboard")
-    .style.display="none";
-
-    document.getElementById("adminLogin")
-    .style.display="block";
-
-}
-
-// ========================
-// ADD PRODUCT
-// ========================
-
-function addProduct(){
-
-    if(!isAdmin)return;
-
-    let name=document.getElementById("newName").value.trim();
-
-    let desc=document.getElementById("newDesc").value.trim();
-
-    let price=Number(document.getElementById("newPrice").value);
-
-    if(!name || !desc || !Number.isFinite(price) || price<=0){
-        alert("Please enter valid product information!");
-        return;
-    }
-
-    products.push({
-
-        id:Date.now(),
-
-        name:name,
-
-        desc:desc,
-
-        price:price
-
-    });
-
-    save();
-
-    renderAdmin();
-
-    alert("Product Added!");
-
-}
-
-// ========================
-// ADMIN DASHBOARD
-// ========================
-
-function renderAdmin(){
-
-    if(!isAdmin)return;
-
-    document.getElementById("totalProducts")
-    .innerText=products.length;
-
-    document.getElementById("totalOrders")
-    .innerText=orders.length;
-
-    let sales=orders
-    .filter(o=>o.status==="Completed")
-    .reduce((sum,o)=>sum+o.price,0);
-
-    document.getElementById("totalSales")
-    .innerText="$"+sales.toFixed(2);
-
-    document.getElementById("manageProducts")
-    .innerHTML=products.map(p=>`
-
-        <div class="panel">
-
-            <b>${escapeHTML(p.name)}</b>
-
-            <p>$${Number(p.price).toFixed(2)}</p>
-
-            <button class="btn"
-            onclick="editProduct(${p.id})">
-            EDIT
-            </button>
-
-            <button class="btn"
-            onclick="deleteProduct(${p.id})">
-            DELETE
-            </button>
-
-        </div>
-
-    `).join("");
-
-    document.getElementById("manageOrders")
-    .innerHTML=orders.map(o=>`
-
-        <div class="panel">
-
-            <b>${escapeHTML(o.product)}</b>
-
-            <p>Customer: ${escapeHTML(o.user)}</p>
-
-            <p>Duration: ${escapeHTML(o.duration)}</p>
-
-            <p>Status: ${escapeHTML(o.status)}</p>
-
-            <button class="btn"
-            onclick="completeOrder(${o.id})">
-            COMPLETE
-            </button>
-
-        </div>
-
-    `).join("");
-
-}
-
-function editProduct(id){
-
-    let p=products.find(x=>x.id===id);
-
-    if(!p)return;
-
-    let name=prompt("New Product Name",p.name);
-
-    if(name===null)return;
-
-    let price=prompt("New Price",p.price);
-
-    if(price===null)return;
-
-    let amount=Number(price);
-
-    if(!name.trim() || !Number.isFinite(amount) || amount<=0){
-        alert("Invalid product information!");
-        return;
-    }
-
-    p.name=name.trim();
-
-    p.price=amount;
-
-    save();
-
-    renderAdmin();
-
-}
-
-function deleteProduct(id){
-
-    if(!confirm("Delete this product?"))return;
-
-    products=products.filter(p=>p.id!==id);
-
-    save();
-
-    renderAdmin();
-
-}
-
-function completeOrder(id){
-
-    let o=orders.find(x=>x.id===id);
-
-    if(!o)return;
-
-    o.status="Completed";
-
-    save();
-
-    renderAdmin();
-
-    alert("Order Completed!");
-
-}
-
-// ========================
-// HTML SAFETY
-// ========================
-
-function escapeHTML(value){
-
-    return String(value).replace(/[&<>"']/g,c=>({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#39;"
-    })[c]);
-
-}
-
-// ========================
-// START
-// ========================
-
-renderProducts();
-
+loadSettings();
 </script>
 
 </body>
