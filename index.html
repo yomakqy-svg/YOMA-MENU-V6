@@ -1,28 +1,466 @@
-function openGame(game) {
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOMA MENU V6</title>
 
-  let appURL = "";
-  let storeURL = "";
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-  if (game === "Free Fire") {
-    appURL = "freefire://";
-    storeURL = "https://apps.apple.com/app/id1300146617";
-  }
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
-  else if (game === "Free Fire MAX") {
-    appURL = "freefiremax://";
-    storeURL = "https://apps.apple.com/app/id1480516829";
-  }
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #111;
+    border-bottom: 3px solid red;
+    padding: 22px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-  notify("🎮 Opening " + game + "...");
+header h1 {
+    color: #ff2020;
+    font-size: 27px;
+}
 
-  const startTime = Date.now();
+.version {
+    background: red;
+    padding: 12px 16px;
+    border-radius: 12px;
+}
 
-  window.location.href = appURL;
+.container {
+    max-width: 850px;
+    margin: auto;
+    padding: 15px;
+}
 
-  setTimeout(() => {
-    if (Date.now() - startTime < 2500) {
-      window.location.href = storeURL;
+.card {
+    background: #111;
+    border: 2px solid #292929;
+    border-radius: 24px;
+    margin: 22px 0;
+    overflow: hidden;
+}
+
+.card-title {
+    padding: 25px;
+    color: #ff3030;
+    font-size: 23px;
+    font-weight: bold;
+    border-bottom: 2px solid #292929;
+}
+
+.item {
+    padding: 23px;
+    border-bottom: 1px solid #292929;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.item p {
+    color: #888;
+    font-size: 14px;
+}
+
+.switch {
+    position: relative;
+    width: 65px;
+    height: 35px;
+    appearance: none;
+    background: #444;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.switch::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: white;
+    border-radius: 50%;
+    top: 5px;
+    left: 5px;
+    transition: .3s;
+}
+
+.switch:checked {
+    background: red;
+}
+
+.switch:checked::before {
+    transform: translateX(30px);
+}
+
+.range-box {
+    padding: 24px;
+    border-bottom: 1px solid #292929;
+}
+
+.range-box input {
+    width: 100%;
+    accent-color: red;
+    margin-top: 20px;
+}
+
+.range-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+select {
+    background: #222;
+    color: white;
+    padding: 14px;
+    border: 2px solid #444;
+    border-radius: 13px;
+    font-size: 16px;
+}
+
+.game-btn {
+    display: block;
+    width: 92%;
+    margin: 22px auto;
+    padding: 24px 10px;
+    background: #ff1616;
+    border: 2px solid #d00000;
+    border-radius: 19px;
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.game-btn:active {
+    transform: scale(.97);
+}
+
+.reset-btn {
+    width: 100%;
+    padding: 22px;
+    background: #222;
+    border: 2px solid #444;
+    border-radius: 17px;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 35px 10px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: red;
+    padding: 17px 22px;
+    border-radius: 15px;
+    display: none;
+    z-index: 100;
+    white-space: nowrap;
+}
+
+@media(max-width: 500px) {
+    header h1 {
+        font-size: 23px;
     }
-  }, 1800);
+
+    .version {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>YOMA MENU V6</h1>
+    <div class="version">VERSION 6.0</div>
+</header>
+
+<div class="container">
+
+    <!-- AIM SETTINGS -->
+
+    <div class="card">
+
+        <div class="card-title">
+            🎯 AIM SETTINGS
+        </div>
+
+        <div class="item">
+            <div>
+                <h3>AIM LOCK</h3>
+                <p>Toggle AIM LOCK interface</p>
+            </div>
+            <input type="checkbox" class="switch" id="aimLock">
+        </div>
+
+        <div class="item">
+            <div>
+                <h3>AIM BOT 🤖</h3>
+                <p>Toggle AIM BOT interface</p>
+            </div>
+            <input type="checkbox" class="switch" id="aimBot">
+        </div>
+
+        <div class="item">
+            <div>
+                <h3>AIM HEAD</h3>
+                <p>Enable AIM HEAD control</p>
+            </div>
+            <input type="checkbox" class="switch" id="aimHead">
+        </div>
+
+        <div class="range-box">
+
+            <div class="range-label">
+                <span>AIM HEAD</span>
+                <span id="aimValue">100%</span>
+            </div>
+
+            <input
+                type="range"
+                id="aimRange"
+                min="0"
+                max="100"
+                value="100"
+                disabled
+            >
+
+        </div>
+
+    </div>
+
+    <!-- SPEED SETTINGS -->
+
+    <div class="card">
+
+        <div class="card-title">
+            ⚡ SPEED SETTINGS
+        </div>
+
+        <div class="item">
+            <div>
+                <h3>SPEED MODE</h3>
+                <p>Toggle speed interface</p>
+            </div>
+            <input type="checkbox" class="switch" id="speedMode">
+        </div>
+
+        <div class="item">
+            <div>
+                <h3>SPEED FPS</h3>
+                <p>Select preferred FPS display</p>
+            </div>
+
+            <select id="fpsSelect">
+                <option>60 FPS</option>
+                <option>90 FPS</option>
+                <option selected>120 FPS</option>
+                <option>144 FPS</option>
+                <option>165 FPS</option>
+                <option>240 FPS</option>
+            </select>
+        </div>
+
+    </div>
+
+    <!-- GAME CENTER -->
+
+    <div class="card">
+
+        <div class="card-title">
+            🎮 GAME CENTER
+        </div>
+
+        <button class="game-btn" onclick="openGame('Free Fire')">
+            🎮 OPEN FREE FIRE
+        </button>
+
+        <button class="game-btn" onclick="openGame('Free Fire MAX')">
+            🔥 OPEN FREE FIRE MAX
+        </button>
+
+    </div>
+
+    <button class="reset-btn" onclick="resetSettings()">
+        ↻ RESET ALL SETTINGS
+    </button>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+    YOMA MENU V6 © 2026
+    <br><br>
+    PREMIUM GAMING INTERFACE
+</footer>
+
+<script>
+
+const ids = [
+    "aimLock",
+    "aimBot",
+    "aimHead",
+    "speedMode"
+];
+
+const aimHead = document.getElementById("aimHead");
+const aimRange = document.getElementById("aimRange");
+const aimValue = document.getElementById("aimValue");
+const fpsSelect = document.getElementById("fpsSelect");
+
+function notify(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.style.display = "block";
+
+    setTimeout(() => {
+        toast.style.display = "none";
+    }, 2200);
+}
+
+function saveSettings() {
+
+    const settings = {};
+
+    ids.forEach(id => {
+        settings[id] =
+            document.getElementById(id).checked;
+    });
+
+    settings.aimValue = aimRange.value;
+    settings.fps = fpsSelect.value;
+
+    localStorage.setItem(
+        "YOMA_MENU_V6",
+        JSON.stringify(settings)
+    );
+}
+
+function loadSettings() {
+
+    const saved = localStorage.getItem("YOMA_MENU_V6");
+
+    if (!saved) return;
+
+    const settings = JSON.parse(saved);
+
+    ids.forEach(id => {
+        document.getElementById(id).checked =
+            settings[id] || false;
+    });
+
+    aimRange.value = settings.aimValue ?? 100;
+    aimValue.textContent = aimRange.value + "%";
+
+    fpsSelect.value = settings.fps || "120 FPS";
+
+    aimRange.disabled = !aimHead.checked;
+}
+
+ids.forEach(id => {
+
+    document.getElementById(id).addEventListener(
+        "change",
+        () => {
+
+            if (id === "aimHead") {
+                aimRange.disabled = !aimHead.checked;
+            }
+
+            saveSettings();
+            notify(id.toUpperCase() + " UPDATED");
+        }
+    );
+
+});
+
+aimRange.addEventListener("input", () => {
+
+    aimValue.textContent = aimRange.value + "%";
+    saveSettings();
+
+});
+
+fpsSelect.addEventListener("change", () => {
+
+    saveSettings();
+    notify("FPS: " + fpsSelect.value);
+
+});
+
+function resetSettings() {
+
+    ids.forEach(id => {
+        document.getElementById(id).checked = false;
+    });
+
+    aimRange.value = 100;
+    aimRange.disabled = true;
+
+    aimValue.textContent = "100%";
+
+    fpsSelect.value = "120 FPS";
+
+    saveSettings();
+
+    notify("ALL SETTINGS RESET!");
 
 }
+
+function openGame(game) {
+
+    let appURL = "";
+
+    if (game === "Free Fire") {
+        appURL = "freefire://";
+    }
+
+    else if (game === "Free Fire MAX") {
+        appURL = "freefiremax://";
+    }
+
+    notify("Opening " + game + "...");
+
+    window.location.href = appURL;
+
+}
+
+loadSettings();
+
+</script>
+
+</body>
+</html>
